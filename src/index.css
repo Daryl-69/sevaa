@@ -1,0 +1,56 @@
+@import url('https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=IBM+Plex+Sans:wght@400;500;600&family=IBM+Plex+Serif:wght@400;600&family=Instrument+Serif&family=Noto+Sans+Bengali:wght@400;600&family=Noto+Sans+Devanagari:wght@400;600&family=Noto+Serif+Bengali:wght@400;600&display=swap');
+@import 'tailwindcss';
+
+@theme {
+  --color-paper: #f4efe6;
+  --color-ink: #1b1a17;
+  --color-rule: #d9d1c3;
+  --color-muted: #6b655a;
+  --color-seal: #b4232c;
+  --color-safe: #2f6b4f;
+  --color-amber: #a86b12;
+  --font-display: 'Instrument Serif', 'Noto Serif Bengali', serif;
+  --font-sans: 'IBM Plex Sans', 'Noto Sans Bengali', 'Noto Sans Devanagari', system-ui, sans-serif;
+  --font-mono: 'IBM Plex Mono', 'Noto Sans Bengali', ui-monospace, monospace;
+}
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  body {
+    background: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+  }
+}
+
+@keyframes scan {
+  from {
+    transform: translateY(0);
+  }
+  to {
+    transform: translateY(900px);
+  }
+}
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.scanline {
+  animation: scan 1.1s linear infinite;
+}
+.anim-fade {
+  animation: fade 0.35s ease-out both;
+}
+@media (prefers-reduced-motion: reduce) {
+  .scanline,
+  .anim-fade {
+    animation: none;
+  }
+}

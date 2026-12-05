@@ -1,0 +1,86 @@
+import { useState } from 'react'
+import Workbench from './components/Workbench'
+import ArchiveBatch from './components/ArchiveBatch'
+import CitizenCheck from './components/CitizenCheck'
+import TestSuite from './components/TestSuite'
+
+const TABS = [
+  { id: 'workbench', label: 'Workbench', hint: 'Mask one document' },
+  { id: 'archive', label: 'Archive batch', hint: 'Legacy scans' },
+  { id: 'citizen', label: 'Citizen check', hint: 'Was I exposed?' },
+  { id: 'tests', label: 'Test suite', hint: 'Edge cases' },
+] as const
+type Tab = (typeof TABS)[number]['id']
+
+function Mark() {
+  return (
+    <svg viewBox="0 0 32 32" className="h-8 w-8" aria-hidden="true">
+      <rect width="32" height="32" rx="6" fill="#1B1A17" />
+      <g fill="none" stroke="#F4EFE6" strokeWidth="1.4" strokeLinecap="round">
+        <path d="M10 22c-1.5-2-2-4-2-6a8 8 0 0 1 16 0" />
+        <path d="M12.5 23c-1-1.8-1.5-4-1.5-7a5 5 0 0 1 10 0c0 1.2-.1 2.3-.3 3.3" />
+        <path d="M16 16v4" />
+      </g>
+      <rect x="14" y="17.5" width="12" height="6" rx="1" fill="#B4232C" />
+    </svg>
+  )
+}
+
+export default function App() {
+  const [tab, setTab] = useState<Tab>('workbench')
+  return (
+    <div className="min-h-screen bg-paper text-ink">
+      <header className="border-b border-rule">
+        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-4 px-6 pt-6 pb-5">
+          <div className="flex items-center gap-3">
+            <Mark />
+            <div>
+              <p className="font-display text-2xl leading-none">Anguli</p>
+              <p className="mt-1 text-xs text-muted">Biometric leakage control for public deed archives</p>
+            </div>
+          </div>
+          <span className="rounded-full border border-rule px-3 py-1 font-mono text-[11px] text-muted">Prototype · synthetic documents only</span>
+        </div>
+        <nav className="mx-auto max-w-7xl overflow-x-auto px-6" role="tablist" aria-label="Sections">
+          <div className="flex gap-6">
+            {TABS.map((t) => (
+              <button
+                key={t.id}
+                role="tab"
+                aria-selected={tab === t.id}
+                onClick={() => setTab(t.id)}
+                className={`-mb-px shrink-0 border-b-2 pb-3 text-left transition ${tab === t.id ? 'border-ink' : 'border-transparent text-muted hover:text-ink'}`}
+              >
+                <span className="block text-sm font-medium">{t.label}</span>
+                <span className="block text-[11px] text-muted">{t.hint}</span>
+              </button>
+            ))}
+          </div>
+        </nav>
+      </header>
+
+      <main className="mx-auto max-w-7xl px-6 py-10">
+        {tab === 'workbench' && (
+          <>
+            <div className="mb-8 max-w-3xl">
+              <h1 className="font-display text-5xl leading-[1.05] tracking-tight">Mask the archive. Prove nothing is left.</h1>
+              <p className="mt-3 text-[15px] leading-relaxed text-muted">
+                Fraudsters download registered deeds, lift the thumb impressions and cast rubber or polymer clones for Aadhaar-enabled withdrawals. Anguli masks fingerprints and identifiers on old scans, then audits each page to show the prints can no longer be matched.
+              </p>
+            </div>
+            <Workbench />
+          </>
+        )}
+        {tab === 'archive' && <ArchiveBatch />}
+        {tab === 'citizen' && <CitizenCheck />}
+        {tab === 'tests' && <TestSuite />}
+      </main>
+
+      <footer className="border-t border-rule">
+        <div className="mx-auto max-w-7xl px-6 py-6 text-xs leading-relaxed text-muted">
+          Context: I4C advisory to states (Feb 2023) · Maharashtra IGR masking with NIC AI Nibhrit, PDF only, older TIFFs pending (2025) · West Bengal masking notice (Sep 2026). Every name, number and fingerprint shown here is synthetic.
+        </div>
+      </footer>
+    </div>
+  )
+}
